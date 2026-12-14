@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block sitetitle %}Sign-up {% endblock %}
+
+{% block content %}
+<h1 class="title">New User Signup</h1>
+<form method="post" class="signup_form" onsubmit="return validatePassword()">
+    <section class="form_section">
+        <input type="text" name="username" placeholder="Enter username..." required/>
+    </section>
+    <section class="form_section">
+        <input type="email" name="email" placeholder="Enter email..." required/>
+    </section>
+    <section class="form_section">
+        <input type="password" name="password" placeholder="Enter password..." required/>
+    </section>
+    <button type="submit" class="btn_signup">Sign-up</button>
+</form>
+<div class="signup_div">
+    <p>Already Have an Account?
+        <a href="{{url_for('login')}}">Login</a>
+    </p>
+</div>
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for msg in messages %}
+            <p class="flash_msg">{{msg}}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+{% endblock %}
